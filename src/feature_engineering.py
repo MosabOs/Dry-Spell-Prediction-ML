@@ -147,3 +147,22 @@ def add_rolling_variability_features(
             )
 
     return data
+
+
+
+
+
+def add_additional_climate_indicators(df):
+    data = df.copy()
+
+    data["atmospheric_moisture_stress"] = (
+        data["vapor_pressure_deficit"]
+        * data["potential_water_deficit"]
+    )
+
+    data["soil_atmosphere_stress"] = (
+        data["5cm_soli_moist"]
+        * data["vapor_pressure_deficit"]
+    )
+
+    return data
