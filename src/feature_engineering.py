@@ -152,16 +152,30 @@ def add_rolling_variability_features(
 
 
 
+
 def add_additional_climate_indicators(df):
+    """
+    Generate additional climate stress indicators
+    from available climate variables.
+    """
+
     data = df.copy()
 
+    # 1. Atmospheric moisture stress
     data["atmospheric_moisture_stress"] = (
         data["vapor_pressure_deficit"]
         * data["potential_water_deficit"]
     )
 
+    # 2. Soil-atmosphere stress interaction
     data["soil_atmosphere_stress"] = (
         data["5cm_soli_moist"]
+        * data["vapor_pressure_deficit"]
+    )
+
+    # 3. Combined thermal and atmospheric dryness stress
+    data["thermal_atmospheric_stress"] = (
+        data["temperature_dewpoint_spread"]
         * data["vapor_pressure_deficit"]
     )
 
