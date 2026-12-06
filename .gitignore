@@ -26,3 +26,6 @@ models/
 # OS
 .DS_Store
 Thumbs.db
+
+# Temporary archive folders
+OLD-TEMP-DONT-OPEN/
