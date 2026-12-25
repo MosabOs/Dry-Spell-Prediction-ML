@@ -29,3 +29,11 @@ Thumbs.db
 
 # Temporary archive folders
 OLD-TEMP-DONT-OPEN/
+
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
